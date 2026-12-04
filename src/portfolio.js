@@ -28,17 +28,17 @@ const routeMeta = {
   "/experience": {
     title: "Experience | Yahya Rahimi, Backend & Cloud Engineer",
     description:
-      "7+ years across the software lifecycle: distributed microservices in Java and Scala, REST APIs, AWS and Terraform infrastructure, and end-to-end ownership of a multi-tenant SaaS platform.",
+      "7+ years across the software lifecycle: distributed microservices in Java and Scala, REST APIs, AWS and Terraform infrastructure, and building and running a bilingual health assessment platform end to end.",
   },
   "/projects": {
     title: "Projects | Yahya Rahimi, Software Engineer",
     description:
-      "Production systems and tools built by Yahya Rahimi, including Health Compass, a multi-tenant SaaS wellness assessment platform on Supabase and PostgreSQL.",
+      "Production systems and tools built by Yahya Rahimi, including Health Compass, a bilingual health assessment built on Astro, Supabase and PostgreSQL.",
   },
   "/projects/health-compass": {
     title: "Health Compass Case Study | Yahya Rahimi",
     description:
-      "How Health Compass is built: a multi-tenant SaaS assessment platform on Astro, Supabase and PostgreSQL row-level security, with serverless scoring, autosave, PDF export and email delivery.",
+      "How Health Compass is built: a bilingual health assessment on Astro, Supabase and Netlify Functions, with server-side writes and scoring, a subdomain per partner organization, PDF export and email sharing.",
   },
   "/resume": {
     title: "Resume | Yahya Rahimi, Software Engineer",
@@ -48,7 +48,7 @@ const routeMeta = {
   "/contact": {
     title: "Contact | Yahya Rahimi, Software Engineer",
     description:
-      "Get in touch with Yahya Rahimi, a software engineer in Oceanside, CA (San Diego County) open to Backend, Full-Stack, and DevOps roles.",
+      "Get in touch with Yahya Rahimi, a software engineer in Oceanside, CA (San Diego County) open to software engineering roles, backend or full-stack.",
   },
 };
 routeMeta["/home"] = routeMeta["/"];
@@ -59,7 +59,7 @@ const greeting = {
   logo_name: "YahyaRahimi",
   nickname: "The man from Mars",
   subTitle:
-    "Software Engineer with 7+ years building and operating production systems. I work primarily in Java and Scala, on distributed microservices, REST APIs, and the AWS and CI/CD infrastructure underneath them, and I'm comfortable owning a product the rest of the way to the browser. Recent work includes end-to-end ownership of a multi-tenant SaaS platform, from architecture through deployment.",
+    "I'm a software engineer with 7+ years of building and running production systems. Most of my career has been backend work in Java and Scala: microservices, REST APIs, and the AWS and CI/CD setup under them. Since 2024 I've been building Health Compass for the International Ally Federation, a bilingual health assessment that community health workers use every day with their clients, and I've owned it from the database to the browser.",
 };
 
 const socialMediaLinks = [
@@ -91,7 +91,7 @@ const skills = {
       skills: [
         "⚡ Designing distributed microservices and secure REST APIs in Java and Scala (Spring Boot, Akka HTTP, Play Framework)",
         "⚡ Performance tuning enterprise data-sync operations, cutting request latency by 30%",
-        "⚡ Modeling and migrating data across PostgreSQL, MySQL, MongoDB and DynamoDB with zero data loss",
+        "⚡ Moving production data safely, including Jira Server to Cloud migrations checked record by record",
       ],
       softwareSkills: [
         {
@@ -289,7 +289,7 @@ const degrees = {
   degrees: [
     {
       title: "Universiti Sains Islam Malaysia",
-      subtitle: "B.CS (Honours) in Information Security & Assurance",
+      subtitle: "Bachelor of Computer Science (Hons), Information Security and Assurance",
       logo_path: "usim_logo.png",
       alt_name: "USIM",
       duration: "2013 - 2017",
@@ -305,7 +305,7 @@ const degrees = {
       subtitle: "Foundation in Information & Communication Technology",
       logo_path: "bakhtar_logo.png",
       alt_name: "Bakhtar Institute of Higher Education",
-      duration: "2012",
+      duration: "2011 - 2012",
       descriptions: [
         "⚡ Completed foundation studies in Information & Communication Technology.",
         "⚡ Covered programming and computer systems fundamentals before starting my computer science degree.",
@@ -320,7 +320,7 @@ const experience = {
   title: "Experience",
   subtitle: "Backend, Full-Stack and Cloud Engineering",
   description:
-    "7+ years across the full software lifecycle, starting in tier-3 enterprise support, moving into core backend engineering in Java and Scala, and now owning a production SaaS platform end to end.",
+    "7+ years across the software lifecycle: tier-3 enterprise support, then backend engineering in Java and Scala, and now building and running a full-stack TypeScript product end to end.",
   header_image_path: "experience.svg",
   sections: [
     {
@@ -328,18 +328,19 @@ const experience = {
       work: true,
       experiences: [
         {
-          title: "Software Engineer (role title: Tech Admin)",
+          title: "Co-Founder & Technology Lead (Software Engineer)",
           company: "International Ally Federation",
           company_url: "https://allyfederation.org/",
           logo_path: "iaf_logo.png",
           duration: "Aug 2024 - Present",
           location: "Remote",
           bullets: [
-            "Owned end-to-end development of Health Compass, a production wellness assessment platform, covering architecture, backend APIs, frontend, data layer, and deployment.",
-            "Built the application in TypeScript, Astro, and Tailwind: multi-section assessment flow, scoring engine, D3 results visualization, PDF export, and email delivery via serverless functions (Resend).",
-            "Architected the platform toward multi-tenant SaaS on Supabase/PostgreSQL with row-level security, autosave APIs, and edge functions, designing tenant isolation from the ground up.",
-            "Ran production operations: GitHub Actions CI/CD, GA4 analytics with cookie consent, and bilingual English/Farsi UX.",
-            "Used AI-assisted development (Cursor, coding agents) as a core workflow, pairing agentic tooling with design docs and human review to ship production-grade code.",
+            "Built and own Health Compass, a bilingual (English/Farsi) health and social-needs assessment that IAF's community health workers use daily with clients; designed its 77-item, three-part flow (49 items across 7 health dimensions, 14 social determinants of health questions, 14 optional demographics) and a server-side scoring engine that counts negative answers, so a serious issue still gets flagged when the overall score is high.",
+            "Built the backend on Supabase (PostgreSQL with row-level security) and Netlify Functions: session start, per-answer autosave and completion endpoints, with every database write handled server-side so the browser never touches the database directly.",
+            "Added multi-tenant support so partner organizations get their own subdomain: a Netlify Edge Function gates access by tenant, and each saved answer is checked against the organization of the subdomain it came from.",
+            "Built the results experience: a D3 sunburst chart, PDF export, email sharing and a \"Contact a CHW\" request flow through Resend, with demographic answers kept out of every shared output.",
+            "Built allyfederation.org as a fully bilingual English and Farsi site, with a right-to-left layout for Farsi, using Astro, TypeScript, Tailwind and Decap CMS; Health Compass runs bilingually too, so non-English-speaking clients can take it in their own language.",
+            "Put engineering and privacy guardrails in place: GitHub Actions CI across Node 18, 20 and 22 (type checks, ESLint, Prettier), versioned consent capture, a data deletion and anonymization runbook, security headers, and consent-gated GA4 events across the assessment funnel.",
           ],
           color: "#0E6BA8",
         },
@@ -349,7 +350,7 @@ const experience = {
           company_url: "https://www.servicerocket.com/",
           logo_path: "servicerocket_logo.png",
           duration: "Nov 2019 - Aug 2024",
-          location: "Hybrid",
+          location: "Kuala Lumpur, Malaysia · Hybrid",
           bullets: [
             "Designed and implemented scalable backend services and distributed microservices in Scala (Akka HTTP / Play Framework) and Java, modernizing legacy workflows for B2B applications serving thousands of active users.",
             "Engineered secure, high-throughput REST APIs and data-processing layers, reducing request latency 30% for enterprise customer data-sync operations.",
@@ -366,7 +367,7 @@ const experience = {
           company_url: "https://www.servicerocket.com/",
           logo_path: "servicerocket_logo.png",
           duration: "Oct 2017 - Nov 2019",
-          location: "On-site",
+          location: "Kuala Lumpur, Malaysia · On-site",
           bullets: [
             "Delivered tier-3 engineering support on complex Jira workflows, webhooks, and REST API integrations, holding a 90%+ satisfaction rating.",
             "Planned and executed large-scale Jira Server to Jira Cloud migrations, verifying 100% data integrity across thousands of production records with zero downtime.",
@@ -393,7 +394,7 @@ const contactPageData = {
     title: "Contact Me",
     profile_image_path: "yahya_avatar.png",
     description:
-      "I'm currently open to Backend, Full-Stack, and DevOps/Cloud engineering roles in San Diego and US-remote. My background is backend engineering in Java and Scala, distributed microservices and REST APIs, AWS and CI/CD infrastructure, and end-to-end ownership of a multi-tenant SaaS platform. If you would like to discuss a role or a project, reach out through any of the channels below. I usually reply within 24 hours.",
+      "I'm open to software engineering roles, backend or full-stack, in San Diego County or remote. My background is backend work in Java and Scala on AWS, plus building and running a full-stack TypeScript product on my own. I'm authorized to work in the US with no sponsorship needed, and as a military spouse I'm eligible for MSEP hiring programs. The easiest way to reach me is email.",
     location: "Oceanside, CA (San Diego County)",
   },
   // Used for the Person structured data and the prerendered pages.
