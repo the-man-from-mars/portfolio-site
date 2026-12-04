@@ -141,9 +141,9 @@ function contactBody({ contactPageData, socialMediaLinks }) {
 
 function healthCompassBody() {
   return `<h1>Health Compass</h1>
-    <p class="lede">A production wellness assessment platform for the
-    International Ally Federation, built and operated end to end: architecture,
-    backend APIs, frontend, data layer, and deployment.</p>
+    <p class="lede">A bilingual health and social-needs assessment for the
+    International Ally Federation, used daily by its community health workers.
+    I built and run it end to end.</p>
     <p class="muted">TypeScript, Astro, Tailwind CSS, Supabase / PostgreSQL,
     D3.js, Netlify serverless and edge functions, Resend, GitHub Actions.</p>
     <h2>Problem</h2>
@@ -155,9 +155,10 @@ function healthCompassBody() {
     interruption and every record has to stay scoped to the organization it
     belongs to.</p>
     <h2>Architecture</h2>
-    <p>Static Astro pages carry the assessment flow. Progress is written
-    continuously through edge functions into Supabase, where row-level security
-    scopes every row to its tenant. On submit, a serverless function scores the
+    <p>Static Astro pages carry the assessment flow. An edge function checks
+    which partner organization a subdomain belongs to, and each answer is saved
+    through a serverless function into Supabase, with row-level security on the
+    tables. On submit, a serverless function scores the
     assessment; results render through D3 and can leave the system as a PDF or
     an email sent through Resend.</p>
     <h2>Key technical decisions</h2>
@@ -166,11 +167,11 @@ function healthCompassBody() {
       mostly static HTML and loads fast on low-end phones. The tradeoff is that
       state does not survive navigation, which is why autosave is a server API
       rather than a client cache.</li>
-      <li>Tenant isolation enforced by PostgreSQL row-level security rather
-      than application code, so a missed filter in a new endpoint cannot leak
-      another tenant's data.</li>
-      <li>Autosave through edge functions, keeping the write path short so
-      saving does not interrupt the person filling out the assessment.</li>
+      <li>Every database write goes through a server function, so the
+      browser never talks to the database, with row-level security on the
+      tables underneath.</li>
+      <li>A tenant check at the edge: each partner organization has its own
+      subdomain, and every saved answer is checked against it.</li>
       <li>Scoring on the server and visualization on the client, so scoring
       rules are neither exposed nor modifiable in the browser.</li>
       <li>Email delivery from serverless functions rather than the browser,
@@ -180,11 +181,9 @@ function healthCompassBody() {
     <p>Health Compass is in production. Shipped: a multi-section assessment
     flow with progress that survives leaving and returning, a server-side
     scoring engine with D3 results visualization, PDF export and email
-    delivery, a multi-tenant data layer on Supabase and PostgreSQL with
-    row-level security, bilingual English and Farsi UX, GA4 analytics with
-    cookie consent, and GitHub Actions CI/CD.</p>
-    <p><a href="https://allyfederation.org/en/health-compass">View the live
-    platform</a></p>`;
+    delivery, a separate subdomain for each partner organization, versioned
+    consent capture and a data deletion runbook, bilingual English and Farsi
+    UX, consent-gated GA4 analytics, and GitHub Actions CI.</p>`;
 }
 
 // The bundler fingerprints the PDF, so resolve the real filename from the

@@ -16,19 +16,18 @@ const decisions = [
       "Tradeoff: Astro defaults to full page loads between routes, so in-memory client state does not survive navigation. That pushed assessment progress onto the server rather than into a client store, which is the reason autosave exists as an API rather than a local cache.",
   },
   {
-    title:
-      "Tenant isolation in PostgreSQL row-level security, not application code",
+    title: "Every database write goes through a server function",
     body:
-      "Every tenant-scoped table carries a tenant identifier and a row-level security policy. Authorization is evaluated by Postgres on each query rather than by a filter in application code, so isolation does not depend on every future query remembering to scope itself.",
+      "The browser never talks to the database. Starting a session, saving each answer and finishing the assessment are separate Netlify Functions that write to Supabase on the server, and row-level security is on for the tables underneath them.",
     tradeoff:
-      "Tradeoff: policies are harder to debug than an application WHERE clause, and they have to be written and tested per table. The upside is that a missed filter in a new endpoint cannot leak another tenant's data, which is the failure mode that matters most for health information.",
+      "Tradeoff: each save is a round trip through a function, which adds a little latency per answer. For health data that was worth it.",
   },
   {
-    title: "Autosave through edge functions",
+    title: "Tenant check at the edge",
     body:
-      "Assessment progress is written continuously through edge functions rather than only on submit. Running at the edge keeps the write path short, so saving does not interrupt the person filling out the assessment.",
+      "Each partner organization gets its own subdomain. A Netlify Edge Function checks the subdomain before the page loads, and the save endpoint confirms each answer belongs to the organization of the subdomain it came from.",
     tradeoff:
-      "Tradeoff: edge runtimes are more constrained than a full Node server, so the autosave path has to stay small and dependency-free. Heavier work stays in regular serverless functions.",
+      "Tradeoff: the edge runtime is more limited than a full Node server, so the check there has to stay small. The heavier work stays in regular serverless functions.",
   },
   {
     title: "Scoring on the server, visualization on the client",
@@ -68,9 +67,9 @@ class HealthCompass extends Component {
                 className="case-study-standfirst"
                 style={{ color: theme.secondaryText }}
               >
-                A production wellness assessment platform for the International
-                Ally Federation, built and operated end to end: architecture,
-                backend APIs, frontend, data layer, and deployment.
+                A bilingual health and social-needs assessment for the
+                International Ally Federation, used daily by its community
+                health workers. I built and run it end to end.
               </p>
               <ul
                 className="case-study-stack"
@@ -110,11 +109,12 @@ class HealthCompass extends Component {
           <section className="case-study-section">
             <h2 style={{ color: theme.text }}>Architecture</h2>
             <p style={{ color: theme.secondaryText }}>
-              Static Astro pages carry the assessment flow. Progress is written
-              continuously through edge functions into Supabase, where row-level
-              security scopes every row to its tenant. On submit, a serverless
-              function scores the assessment; results render through D3 and can
-              leave the system as a PDF or an email.
+              Static Astro pages carry the assessment flow. An edge function
+              checks which partner organization a subdomain belongs to, and each
+              answer is saved through a serverless function into Supabase, with
+              row-level security on the tables. On submit, a serverless function
+              scores the assessment; results render through D3 and can leave the
+              system as a PDF or an email.
             </p>
             <ArchitectureDiagram theme={theme} />
           </section>
@@ -149,32 +149,30 @@ class HealthCompass extends Component {
                 leaving and returning.
               </li>
               <li>
-                A server-side scoring engine and D3 results visualization.
+                A server-side scoring engine that counts negative answers, so
+                a serious issue still gets flagged when the overall score is
+                high, and a D3 sunburst of the results.
               </li>
               <li>
                 PDF export and email delivery of results through serverless
                 functions.
               </li>
               <li>
-                A multi-tenant data layer on Supabase and PostgreSQL with
-                row-level security and tenant isolation designed in from the
-                start.
+                A separate subdomain for each partner organization, checked at
+                the edge and again on every save.
               </li>
               <li>
-                Bilingual English and Farsi UX, GA4 analytics with cookie
-                consent, and GitHub Actions CI/CD.
+                Versioned consent capture, a data deletion and anonymization
+                runbook, and security headers.
+              </li>
+              <li>
+                A Not Applicable answer and full keyboard navigation.
+              </li>
+              <li>
+                Bilingual English and Farsi UX, consent-gated GA4 analytics,
+                and GitHub Actions CI across Node 18, 20 and 22.
               </li>
             </ul>
-            <p style={{ color: theme.secondaryText }}>
-              <a
-                href="https://allyfederation.org/en/health-compass"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: theme.text }}
-              >
-                View the live platform
-              </a>
-            </p>
           </section>
 
           <div className="case-study-back">

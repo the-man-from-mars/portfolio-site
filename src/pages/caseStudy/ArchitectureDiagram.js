@@ -52,7 +52,7 @@ export default function ArchitectureDiagram({ theme }) {
       <svg
         viewBox="0 0 760 430"
         role="img"
-        aria-label="Health Compass architecture: Astro assessment pages autosave through edge functions into Supabase Postgres with row-level security; on submit a serverless scoring function returns results rendered with D3, which can be exported as PDF or emailed via Resend."
+        aria-label="Health Compass architecture: an edge function checks the partner organization by subdomain; Astro assessment pages save each answer through serverless functions into Supabase Postgres with row-level security; a serverless scoring function returns results rendered with D3, which can be exported as PDF or emailed via Resend."
       >
         <defs>
           <marker
@@ -82,7 +82,7 @@ export default function ArchitectureDiagram({ theme }) {
           w="200"
           h="58"
           label="Edge function"
-          sub="autosave"
+          sub="tenant check by subdomain"
         />
         <Box
           x="280"
@@ -97,8 +97,8 @@ export default function ArchitectureDiagram({ theme }) {
           y="20"
           w="200"
           h="58"
-          label="Serverless function"
-          sub="scoring engine"
+          label="Serverless functions"
+          sub="autosave and scoring"
         />
         <Box
           x="540"
@@ -132,9 +132,8 @@ export default function ArchitectureDiagram({ theme }) {
           markerEnd="url(#hc-arrow)"
         >
           <path d="M 120 78 L 120 180" />
-          <path d="M 220 209 L 280 209" />
           <path d="M 220 49 L 280 49" />
-          <path d="M 380 180 L 380 78" />
+          <path d="M 380 78 L 380 180" />
           <path d="M 480 49 L 540 49" />
           <path d="M 640 78 L 640 180" />
           <path d="M 640 238 L 640 320" />

@@ -4,8 +4,8 @@
       "id": "health-compass",
       "name": "Health Compass",
       "createdAt": "2025-03-01T00:00:00Z",
-      "url": "https://allyfederation.org/en/health-compass",
-      "description": "Production wellness assessment platform for the International Ally Federation. Multi-section assessment flow, scoring engine, D3 results visualization, PDF export, and email delivery through Netlify serverless functions (Resend). Architected toward multi-tenant SaaS on Supabase/PostgreSQL with row-level security, autosave APIs, and edge functions.",
+      "url": "",
+      "description": "Bilingual (English/Farsi) health and social-needs assessment used daily by the International Ally Federation's community health workers. 77 questions in three parts, a server-side scoring engine that flags serious issues even when the overall score is high, a D3 sunburst of results, PDF export and email sharing. Built on Astro, TypeScript, Supabase (PostgreSQL with row-level security) and Netlify Functions, with every database write handled on the server and a separate subdomain for each partner organization.",
       "isFork": false,
       "languages": [
         {
@@ -44,7 +44,7 @@
       "name": "International Ally Federation Website",
       "createdAt": "2024-09-01T00:00:00Z",
       "url": "https://allyfederation.org/",
-      "description": "Bilingual English/Farsi website for the International Ally Federation nonprofit, built with Astro and Tailwind CSS, deployed on Netlify with serverless functions, transactional email, and GA4 analytics with cookie consent.",
+      "description": "Bilingual English and Farsi website for the International Ally Federation, with a right-to-left layout for Farsi. Built with Astro, TypeScript, Tailwind CSS and Decap CMS so staff can edit content without touching code, and deployed on Netlify with serverless functions, transactional email through Resend and consent-gated GA4.",
       "isFork": false,
       "languages": [
         {
@@ -92,7 +92,7 @@
       "name": "Problem Solving App",
       "createdAt": "2023-06-01T00:00:00Z",
       "url": "https://github.com/the-man-from-mars",
-      "description": "Full-stack problem-solving application built with Next.js and TypeScript on a MySQL database.",
+      "description": "Collaborative storyboarding and task-tracking app: boards of editable items arranged in a tree, threaded comments, and admin-approved registration. Built with Next.js 13, TypeScript, NextAuth, Prisma and PostgreSQL.",
       "isFork": false,
       "languages": [
         {
@@ -104,8 +104,8 @@
           "iconifyClass": "logos-typescript-icon"
         },
         {
-          "name": "MySQL",
-          "iconifyClass": "logos-mysql"
+          "name": "PostgreSQL",
+          "iconifyClass": "simple-icons:postgresql"
         }
       ],
       "earlier": true
